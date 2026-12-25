@@ -1,0 +1,177 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <title>Arts Martiaux Historiques Européens</title>
+  <link rel="shortcut icon" href="{{ url_for('static', filename='favicon.ico') }}">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom right, #e6e9f0, #eef1f5);
+    }
+
+    header,
+    nav {
+      padding: 1em 0;
+    }
+
+    nav {
+      text-align: center;
+      background-color: LightGray;
+    }
+
+    nav a {
+      margin: 0 0.5em;
+      text-decoration: none;
+      color: #333;
+    }
+
+    table.t1 {
+      border-collapse: collapse;
+      width: 90%;
+      margin: 2em auto;
+      background: white;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    table.t1 th,
+    table.t1 td {
+      padding: 8px;
+      border-bottom: 1px solid #ccc;
+      border-right: 1px solid #eee;
+      text-align: left;
+    }
+
+    table.t1 th:last-child,
+    table.t1 td:last-child {
+      border-right: none;
+    }
+
+    table.t1 th {
+      background-color: #f5f5f5;
+    }
+
+    table.t1 tbody tr {
+      transition: 0.33s;
+    }
+
+    table.t1 tbody tr:hover {
+      background-color: #f0f8ff;
+      transform: scale(1.025);
+      transition: 0.33s;
+    }
+
+    p {
+      margin-left: 20px;
+      display: inline;
+    }
+
+    .erreur-message {
+      margin-left: 20px;
+      color: red;
+    }
+  </style>
+</head>
+
+<body style="margin: 0px;">
+  {% if profil[0] %}
+  <header style="display: flex; flex-direction: row;">
+    <div style="width: 85%;">
+      <h1 style="text-align:center; position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content;"> Arts
+        Martiaux Historiques Européens </h1>
+      <h2 style="text-align:center; position: absolute; left: 0; right: 0; margin: 50px auto auto; width: fit-content;">
+        Institut </h2>
+    </div>
+    <div style="width: 15%; padding-right: 1em;">
+      <h2 style="text-align:right;margin-top: .5em;margin-bottom: .2em;"> {{ profil[1] }} </h1>
+        <h3 style="text-align:right;margin-top: .2em;margin-bottom: .2em;"> {{ profil[2] }}
+      </h2>
+      <h4 style="text-align:right;margin-top: .1em;margin-bottom: .1em;"><a
+          href="{{ url_for('deconnexion') }}">Déconnexion</a></h4>
+    </div>
+  </header>
+  {% else %}
+  <header>
+    <h1 style="text-align:center; margin-top: 0px;"> Arts Martiaux Historiques Européens </h1>
+    <h2 style="text-align:center"> Institut </h2>
+  </header>
+  {% endif %}
+
+
+  <nav style="text-align:center; background-color:LightGray">
+    <a href="{{ url_for('accueil') }}">Accueil</a> -
+    <a href="{{ url_for('clubs') }}">Clubs</a> -
+    <a href="{{ url_for('adherents') }}">Adhérents</a> -
+    <a href="{{ url_for('tournoi') }}">Tournoi</a> -
+    <a href="{{ url_for('leaderboard') }}">Leaderboard</a> -
+    <a href="{{ url_for('discipline') }}">Discipline</a>
+    {% if not profil[0] %} -
+    <a href="{{ url_for('connexion') }}">Connexion</a>
+    {% else %} -
+    <a href="{{ url_for('profil') }}">Profil</a>
+    {% endif %}
+  </nav>
+
+
+  <form method="post" action="creer_tournoi">
+    <div>
+      <p>
+        <b>Créer un Tournoi : </b>
+      </p>
+    </div>
+    <div> <br>
+      <p>Type d'arbitrage :</p>
+      <select name="type_arbitrage">
+        <option value="">--Choisissez le type d'arbitrage--</option>
+        {% for t in type %}
+        <option value="{{ t[0] }}">{{ t[0] }} - {{ t[1] }}</option>
+        {% endfor %}
+      </select> <br> <br>
+
+      <p>Nombre maximun de participants :</p>
+      <input type="number" id="nombre_participant" name="nombre_participant" min="2" max="25" value="2"> <br> <br>
+
+      <p>Type de tournoi :</p>
+      <select name="type_tournoi">
+        <option value="">--Choisissez le type de tournoi--</option>
+        {% for t in type1 %}
+        <option value="{{ t[0] }}">{{ t[0] }} - {{ t[1] }}</option>
+        {% endfor %}
+      </select> <br> <br>
+
+      <p>cashprize (€) : <input type="text" name="cashprize"></p> <br><br>
+
+      <p>frais d'insciption (€) : <input type="text" name="frais_d_inscription"></p> <br><br>
+
+      <p>Niveau de protection :</p>
+      <select name="niveau_protection">
+        <option value="">--Choisissez le niveau de protection--</option>
+        {% for p in protection %}
+        <option value="{{ p }}">{{ p }}</option>
+        {% endfor %}
+      </select> <br> <br>
+
+      <p>Lieu du tournoi (max. 100 caractères): <textarea name="adresse" id="adresse" cols="50" rows="4" required></textarea></p>
+      <br><br>
+
+      <p>Date du tournoi :</p>
+      <input type="date" name="date_tournoi" min="{{ aujourdhui }}"><br><br>
+
+      <input type="hidden" name="id_maitre_arme" value="{{ profil[3] }}">
+      <p><input type="submit" value="Envoyer">
+    </div>
+  </form>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+  {% for categorie, message in messages %}
+  <div class="erreur-{{ categorie }}">{{ message }}</div>
+  {% endfor %}
+  {% endif %}
+  {% endwith %}
+
+</body>
+
+</html>

@@ -1,0 +1,237 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <title>Arts Martiaux Historiques Européens</title>
+  <link rel="shortcut icon" href="{{ url_for('static', filename='favicon.ico') }}">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom right, #e6e9f0, #eef1f5);
+    }
+
+    header,
+    nav {
+      padding: 1em 0;
+    }
+
+    nav {
+      text-align: center;
+      background-color: LightGray;
+    }
+
+    nav a {
+      margin: 0 0.5em;
+      text-decoration: none;
+      color: #333;
+    }
+
+    table.t1 {
+      border-collapse: collapse;
+      width: 90%;
+      margin: 2em auto;
+      background: white;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    table.t1 th,
+    table.t1 td {
+      padding: 8px;
+      border-bottom: 1px solid #ccc;
+      border-right: 1px solid #eee;
+      text-align: left;
+    }
+
+    table.t1 th:last-child,
+    table.t1 td:last-child {
+      border-right: none;
+    }
+
+    table.t1 th {
+      background-color: #f5f5f5;
+    }
+
+    table.t1 tbody tr {
+      transition: 0.33s;
+    }
+
+    table.t1 tbody tr:hover {
+      background-color: #f0f8ff;
+      transform: scale(1.025);
+      transition: 0.33s;
+    }
+
+    table.t2 {
+      border-collapse: collapse;
+      width: 90%;
+      margin: 2em auto;
+      background: white;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    table.t2 th,
+    table.t2 td {
+      padding: 8px;
+      border-bottom: 1px solid #ccc;
+      border-right: 1px solid #eee;
+      text-align: left;
+    }
+
+    table.t2 th:last-child,
+    table.t2 td:last-child {
+      border-right: none;
+    }
+
+    table.t2 th {
+      background-color: #f5f5f5;
+    }
+
+    table.t2 tbody tr {
+      transition: 0.33s;
+    }
+
+    table.t2 tbody tr:hover {
+      background-color: #f0f8ff;
+      transform: scale(1.025);
+      transition: 0.33s;
+    }
+
+    a {
+      color: #1a0dab;
+    }
+
+    select, p {
+      margin-left: 20px;
+    }
+
+    .erreur-message {
+      margin-left: 20px;
+      color: red;
+    }
+
+    .card {
+      width: 300px;
+      padding: 20px;
+      margin: 20px auto;
+      /* centre horizontalement */
+      border: 2px;
+      border-radius: 10px;
+      box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      background-color: #f9f9f9;
+    }
+
+    .card h2 {
+      margin-bottom: 15px;
+    }
+
+    .bouton {
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      border: none;
+    }
+
+    .bouton:hover {
+      background-color: #f0f8ff;
+      transform: scale(1.025);
+      transition: 0.33s;
+    }
+    .petit-bouton {
+    font-size: 12px;
+    border: none;
+    background-color: transparent;
+    color: blue;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  #forms {
+    display: flex;
+    padding: 2em;
+  }
+
+  .doubleelement {
+    display: flex;
+    gap: .7em;
+  }
+
+  form {
+    text-align: center;
+  }
+
+  #connect,
+  #inscr {
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 10px;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+    background-color: #f9f9f9;
+    padding: 1em;
+  }
+  </style>
+</head>
+
+<body style="margin: 0px;">
+  {% if profil[0] %}
+  <header style="display: flex; flex-direction: row;">
+    <div style="width: 85%;">
+      <h1 style="text-align:center; position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content;"> Arts
+        Martiaux Historiques Européens </h1>
+      <h2 style="text-align:center; position: absolute; left: 0; right: 0; margin: 50px auto auto; width: fit-content;">
+        Institut </h2>
+    </div>
+    <div style="width: 15%; padding-right: 1em;">
+      <h2 style="text-align:right;margin-top: .5em;margin-bottom: .2em;"> {{ profil[1] }} </h1>
+        <h3 style="text-align:right;margin-top: .2em;margin-bottom: .2em;"> {{ profil[2] }}
+      </h2>
+      <h4 style="text-align:right;margin-top: .1em;margin-bottom: .1em;"><a
+          href="{{ url_for('deconnexion') }}">Déconnexion</a></h4>
+    </div>
+  </header>
+  {% else %}
+  <header>
+    <h1 style="text-align:center; margin-top: 0px;"> Arts Martiaux Historiques Européens </h1>
+    <h2 style="text-align:center"> Institut </h2>
+  </header>
+  {% endif %}
+
+
+  <nav style="text-align:center; background-color:LightGray">
+    <a href="{{ url_for('accueil') }}">Accueil</a> -
+    <a href="{{ url_for('clubs') }}">Clubs</a> -
+    <a href="{{ url_for('adherents') }}">Adhérents</a> -
+    <a href="{{ url_for('tournoi') }}">Tournoi</a> -
+    <a href="{{ url_for('leaderboard') }}">Leaderboard</a> -
+    <a href="{{ url_for('discipline') }}">Discipline</a>
+    {% if not profil[0] %} -
+    <a href="{{ url_for('connexion') }}">Connexion</a>
+    {% else %} -
+    <a href="{{ url_for('profil') }}">Profil</a>
+    {% endif %}
+  </nav>
+
+
+<form method="post" action="envoyer_demande_tournoi">
+    <p style="text-align: left; margin-bottom: 5px;">
+      Formulaire pour postuler pour le tournoi n°{{code}}
+    </p>
+
+    <textarea name="message"
+      rows="6"
+      style="width: 100%; resize: vertical; padding: 8px; border-radius: 5px; border: 1px solid #ccc;"
+      placeholder="Présentez-vous brièvement et expliquez pourquoi vous souhaitez arbitrer ce tournoi..."
+      required></textarea>
+
+    <br><br>
+
+    <input type="hidden" name="nom_prenom" value="{{ profil[1] }}">
+    <input type="hidden" name="idTournoi" value="{{ code }}">
+    <button type="submit">
+      Envoyer la demande
+    </button>
+  </form>
+
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <title>Arts Martiaux Historiques Européens</title>
+  <link rel="shortcut icon" href="{{ url_for('static', filename='favicon.ico') }}">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom right, #e6e9f0, #eef1f5);
+    }
+
+    header,
+    nav {
+      padding: 1em 0;
+    }
+
+    nav {
+      text-align: center;
+      background-color: LightGray;
+    }
+
+    nav a {
+      margin: 0 0.5em;
+      text-decoration: none;
+      color: #333;
+    }
+
+    a {
+      color: #1a0dab;
+    }
+
+    .leaderb table {
+      border-collapse: collapse;
+      width: 90%;
+      margin: 2em auto;
+      background: white;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .leaderb th,
+    .leaderb td {
+      padding: 8px;
+      border-bottom: 1px solid #ccc;
+      border-right: 1px solid #eee;
+      text-align: left;
+    }
+
+    .leaderb th:last-child,
+    .leaderb td:last-child {
+      border-right: none;
+    }
+
+    .leaderb th {
+      background-color: #f5f5f5;
+    }
+
+    .leaderb tbody tr {
+      transition: 0.33s;
+    }
+
+    .leaderb tbody tr:hover {
+      background-color: #f0f8ff;
+      transform: scale(1.025);
+      transition: 0.33s;
+    }
+
+    #contain {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .leaderb {
+      margin-top: 1em;
+      margin-bottom: 1em;
+      max-width: calc(100% - 20px);
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .leaderb caption {
+      caption-side: top;
+      text-align: center;
+      font-weight: bold;
+      padding-bottom: .5em;
+    }
+  </style>
+</head>
+
+<body style="margin: 0px;">
+  {% if profil[0] %}
+  <header style="display: flex; flex-direction: row;">
+    <div style="width: 85%;">
+      <h1 style="text-align:center; position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content;"> Arts
+        Martiaux Historiques Européens </h1>
+      <h2 style="text-align:center; position: absolute; left: 0; right: 0; margin: 50px auto auto; width: fit-content;">
+        Institut </h2>
+    </div>
+    <div style="width: 15%; padding-right: 1em;">
+      <h2 style="text-align:right;margin-top: .5em;margin-bottom: .2em;"> {{ profil[1] }} </h1>
+        <h3 style="text-align:right;margin-top: .2em;margin-bottom: .2em;"> {{ profil[2] }}
+      </h2>
+      <h4 style="text-align:right;margin-top: .1em;margin-bottom: .1em;"><a
+          href="{{ url_for('deconnexion') }}">Déconnexion</a></h4>
+    </div>
+  </header>
+  {% else %}
+  <header>
+    <h1 style="text-align:center; margin-top: 0px;"> Arts Martiaux Historiques Européens </h1>
+    <h2 style="text-align:center"> Institut </h2>
+  </header>
+  {% endif %}
+
+
+  <nav style="text-align:center; background-color:LightGray">
+    <a href="{{ url_for('accueil') }}">Accueil</a> -
+    <a href="{{ url_for('clubs') }}">Clubs</a> -
+    <a href="{{ url_for('adherents') }}">Adhérents</a> -
+    <a href="{{ url_for('tournoi') }}">Tournoi</a> -
+    <a href="{{ url_for('leaderboard') }}">Leaderboard</a> -
+    <a href="{{ url_for('discipline') }}">Discipline</a>
+    {% if not profil[0] %} -
+    <a href="{{ url_for('connexion') }}">Connexion</a>
+    {% else %} -
+    <a href="{{ url_for('profil') }}">Profil</a>
+    {% endif %}
+  </nav>
+
+  <div id="contain">
+    <div id="bestfighters" class="leaderb">
+      <table>
+        <caption style="caption-side: top; text-align: center; font-weight: bold;">
+          Meilleurs combattant :
+        </caption>
+        <thead>
+          <th> Identifiant du combattant </th>
+          <th> Nom </th>
+          <th> prenom </th>
+          <th> Duels gagnés </th>
+          <th> Duels perdus </th>
+        </thead>
+        <tbody>
+          {% for combat in listcombat %}
+          <tr>
+            <td> {{ combat[0] }} </td>
+            <td> {{ combat[1] }} </td>
+            <td> {{ combat[2] }} </td>
+            <td> {{ combat[3] }} </td>
+            <td> {{ combat[4] }} </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div id="bestjuge" class="leaderb">
+      <table>
+        <caption style="caption-side: top; text-align: center; font-weight: bold;">
+          Meilleurs juges :
+        </caption>
+        <thead>
+          <th> Identifiant du juge </th>
+          <th> Nom </th>
+          <th> Prenom </th>
+          <th> Duels jugés </th>
+        </thead>
+        <tbody>
+          {% for juge in listjuge %}
+          <tr>
+            <td> {{ juge[0] }} </td>
+            <td> {{ juge[1] }} </td>
+            <td> {{ juge[2] }} </td>
+            <td> {{ juge[3] }} </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div id="bestarb" class="leaderb">
+      <table>
+        <caption style="caption-side: top; text-align: center; font-weight: bold;">
+          Meilleurs arbitres :
+        </caption>
+        <thead>
+          <th> Identifiant de l'arbitre </th>
+          <th> Nom </th>
+          <th> Prenom </th>
+          <th> Duels arbitrés </th>
+        </thead>
+        <tbody>
+          {% for arb in listarb %}
+          <tr>
+            <td> {{ arb[0] }} </td>
+            <td> {{ arb[1] }} </td>
+            <td> {{ arb[2] }} </td>
+            <td> {{ arb[3] }} </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+
+</body>
+
+</html>

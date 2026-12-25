@@ -1,0 +1,587 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <title>Arts Martiaux Historiques Européens</title>
+  <link rel="shortcut icon" href="{{ url_for('static', filename='favicon.ico') }}">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom right, #e6e9f0, #eef1f5);
+    }
+
+    header,
+    nav {
+      padding: 1em 0;
+    }
+
+    nav {
+      text-align: center;
+      background-color: LightGray;
+    }
+
+    nav a {
+      margin: 0 0.5em;
+      text-decoration: none;
+      color: #333;
+    }
+
+    table.t1 {
+      border-collapse: collapse;
+      width: 90%;
+      margin: 2em auto;
+      background: white;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    table.t1 th,
+    table.t1 td {
+      padding: 8px;
+      border-bottom: 1px solid #ccc;
+      border-right: 1px solid #eee;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    table.t1 th:last-child,
+    table.t1 td:last-child {
+      border-right: none;
+    }
+
+    table.t1 th {
+      background-color: #f5f5f5;
+    }
+
+    table.t1 tbody tr {
+      transition: 0.33s;
+    }
+
+    table.t1 tbody tr:hover {
+      background-color: #f0f8ff;
+      transform: scale(1.025);
+      transition: 0.33s;
+    }
+
+    table.t2 {
+      border-collapse: collapse;
+      width: 90%;
+      margin: 2em auto;
+      background: white;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    table.t2 th,
+    table.t2 td {
+      padding: 8px;
+      border-bottom: 1px solid #ccc;
+      border-right: 1px solid #eee;
+      text-align: left;      
+    }
+
+    table.t2 th:last-child,
+    table.t2 td:last-child {
+      border-right: none;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    table.t2 th {
+      background-color: #f5f5f5;
+    }
+
+    table.t2 tbody tr {
+      transition: 0.33s;
+    }
+
+    table.t2 tbody tr:hover {
+      background-color: #f0f8ff;
+      transform: scale(1.025);
+      transition: 0.33s;
+    }
+
+    a {
+      color: #1a0dab;
+    }
+
+    select, p {
+      margin-left: 20px;
+    }
+
+    .erreur-message {
+      margin-left: 20px;
+      color: red;
+    }
+
+    .card {
+      width: 500px;
+      padding: 20px;
+      margin: 20px auto;
+      border: 2px;
+      border-radius: 10px;
+      box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      background-color: #f9f9f9;
+    }
+
+    .card1 {
+      width: 1500px;
+      padding: 20px;
+      margin: 20px auto;
+      border: 2px;
+      border-radius: 10px;
+      box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      background-color: #f9f9f9;
+    }
+
+    .bouton {
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      border: none;
+    }
+
+    .bouton:hover {
+      background-color: #f0f8ff;
+      transform: scale(1.025);
+      transition: 0.33s;
+    }
+    .petit-bouton {
+    font-size: 12px;
+    border: none;
+    background-color: transparent;
+    color: blue;
+    text-decoration: none;
+    cursor: pointer;
+    }
+    #forms {
+      display: flex;
+      padding: 2em;
+    }
+
+    .doubleelement {
+      display: flex;
+      gap: .7em;
+    }
+
+    form {
+      text-align: center;
+    }
+
+    #connect,
+    #inscr {
+      margin-left: auto;
+      margin-right: auto;
+      border-radius: 10px;
+      box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+      background-color: #f9f9f9;
+      padding: 1em;
+    }
+
+    #postuler button {
+      padding: 6px 12px;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+      align-items: center;
+    }
+
+    #postuler button:hover {
+      background-color: #f0f8ff;
+      transform: scale(1.05);
+      transition: 0.33s;
+    }
+
+    .td-center {
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .flex-center {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+  </style>
+</head>
+
+<body style="margin: 0px;">
+  {% if profil[0] %}
+  <header style="display: flex; flex-direction: row;">
+    <div style="width: 85%;">
+      <h1 style="text-align:center; position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content;"> Arts
+        Martiaux Historiques Européens </h1>
+      <h2 style="text-align:center; position: absolute; left: 0; right: 0; margin: 50px auto auto; width: fit-content;">
+        Institut </h2>
+    </div>
+    <div style="width: 15%; padding-right: 1em;">
+      <h2 style="text-align:right;margin-top: .5em;margin-bottom: .2em;"> {{ profil[1] }} </h1>
+        <h3 style="text-align:right;margin-top: .2em;margin-bottom: .2em;"> {{ profil[2] }}
+      </h2>
+      <h4 style="text-align:right;margin-top: .1em;margin-bottom: .1em;"><a
+          href="{{ url_for('deconnexion') }}">Déconnexion</a></h4>
+    </div>
+  </header>
+  {% else %}
+  <header>
+    <h1 style="text-align:center; margin-top: 0px;"> Arts Martiaux Historiques Européens </h1>
+    <h2 style="text-align:center"> Institut </h2>
+  </header>
+  {% endif %}
+
+
+  <nav style="text-align:center; background-color:LightGray">
+    <a href="{{ url_for('accueil') }}">Accueil</a> -
+    <a href="{{ url_for('clubs') }}">Clubs</a> -
+    <a href="{{ url_for('adherents') }}">Adhérents</a> -
+    <a href="{{ url_for('tournoi') }}">Tournoi</a> -
+    <a href="{{ url_for('leaderboard') }}">Leaderboard</a> -
+    <a href="{{ url_for('discipline') }}">Discipline</a>
+    {% if not profil[0] %} -
+    <a href="{{ url_for('connexion') }}">Connexion</a>
+    {% else %} -
+    <a href="{{ url_for('profil') }}">Profil</a>
+    {% endif %}
+  </nav>
+
+
+  <table class="t1">
+    <thead>
+      <tr>
+        <th> Numéro d'identification </th>
+        <th> Nom </th>
+        <th> Prénom </th>
+        <th> Date de naissance </th>
+        <th> Sexe </th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in profil_con %}
+      <tr>
+        <td> {{ p[0] }} </td>
+        <td> {{ p[1] }} </td>
+        <td> {{ p[2] }} </td>
+        <td> {{ p[3] }} </td>
+        <td> {{ p[4] }} </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <form method="get" action="/modifier_profil" style="text-align: center;">
+    <input type="hidden" name="identifiant" value="{{ profil[3] }}">
+    <input type="hidden" name="role" value="{{ profil[2] }}">
+    <button type="submit" class="petit-bouton">Modifier mes informations</button>
+  </form>
+  <form method="get" action="/modifier_motdepasse" style="text-align: center;">
+    <input type="hidden" name="identifiant" value="{{ profil[3] }}">
+    <input type="hidden" name="role" value="{{ profil[2] }}">
+    <button type="submit" class="petit-bouton">Modifier mon mot de passe</button>
+  </form>
+
+
+{% if maitre[0] %}
+  {% if not maitre[1] %}
+    <div id="forms">
+      <div class="card" id="connect">
+        <form method="post" action="creation_club">
+          <div>
+          <p style="text-align: center;">
+              <b>Créer un Club : </b>
+          </p>
+          </div>
+          <div>
+            <p>Code du club* : <input type="text" name="code" required></p>
+            <p>Nom du club (max. 60 caractères): <input type="text" name="nom" required></p>
+            <p>Adresse de votre club (max. 100 caractères): <br><textarea name="adresse" id="adresse" cols="50" rows="4" required></textarea></p>
+            <p>Discipline du club :</p>
+            <select name="id_discipline">
+              <option value="">--Choisissez la discipline (style - nom de l'arme)--</option>
+              {% for d in discipline %}
+                <option value="{{ d[0] }}|{{ d[1] }}">{{ d[0] }} - {{ d[1] }}</option>
+              {% endfor %}
+            </select>
+            <input type="hidden" name="id_maitre_arme" value="{{ profil[3] }}">
+            <p><input type="submit" value="Envoyer">
+          </div>
+          <p>* Le code du club est une chaine de 5 caractères.</p>
+        </form>
+      </div>
+  {% endif %}
+      <div class="card" id="combattant-clubs">
+      <p style="text-align: center;">
+          <b>Clubs où vous êtes inscrit : </b>
+      </p>
+        {% if clubs_inscrits|length > 0 %}
+          <table class="t1">
+            <thead>
+              <tr>
+                <th> Code du club </th>
+                <th> Nom du club </th>
+                <th> Date de début </th>
+                <th> Renouveler </th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for c in clubs_inscrits %}
+                <tr>
+                  <td><a href="{{ url_for('clubs') }}">{{ c[0][0] }}</a></td>
+                  <td>{{ c[0][1] }}</td>
+                  <td>{{ c[0][2] }}</td>
+                  <td>
+                    {% if c[1] == 0 %}
+                      Non modifiable
+                    {% else %}
+                        <form method="post" action="renouveler_licence">
+                            <input type="hidden" name="code" value="{{ c[0][0] }}">
+                            <input type="hidden" name="valeur_renouvelement" value="{{ c[1] }}">
+                            <input type="hidden" name="id_Combattant" value="{{ profil[3] }}">
+                            <input type="hidden" name="type_licence" value="{{ c[0][3] }}">
+                            <input type="hidden" name="num_licence" value="{{ c[0][4] }}">
+                            <button type="submit">Renouveler</button>
+                        </form>
+                    {% endif %}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% else %}
+          <p>Vous n'êtes inscrit à aucun club pour le moment.</p>
+        {% endif %}
+      </div>
+      <div class="card" id="inscr">
+        <p style="text-align:center">
+          <b>
+            Rejoindre un club :
+          </b>
+        </p>
+          <table class="t1">
+            {% if club|length > 0 %}
+              <thead>
+                <tr>
+                  <th> Code du club </th>
+                  <th> Nom du club </th>
+                  <th> Postuler </th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for c in club %}
+                <tr>
+                  <td><a href="{{ url_for('clubs') }}">{{ c[0] }}</a></td>
+                  <td> {{ c[1] }} </td>
+                  <td><form method="post" action="rejoindre_club">
+                        <input type="hidden" name="code" value="{{ c[0] }}">
+                        <input type="hidden" name="nom" value="{{ c[1] }}">
+                        <button type="submit">Postuler</button>
+                      </form>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            {% else %}
+              <p>Vous ne pouvez postuler à aucun club pour le moment.</p>
+            {% endif %}
+          </table>
+      </div>
+    </div>
+{% endif %}
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for categorie, message in messages %}
+        <div class="erreur-{{ categorie }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+{% if maitre[0] and maitre[1] %}
+  {% if demande|length > 0 %}
+  <div class="card1">
+    <table class="t2">
+      <thead>
+        <p style="text-align: center;">
+            <b>Demandes d'adhésions : </b>
+        </p>
+        <tr>
+          <th> id de la demande </th>
+          <th> Id de l'adhérent </th>
+          <th> nom </th>
+          <th> Prénom </th>
+          <th> message </th>
+          <th> type de licence </th>
+          <th> Réponse </th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for d in demande %}
+        <tr>
+          <td> {{ d[0] }} </td>
+          <td> {{ d[1] }} </td>
+          <td> {{ d[2] }} </td>
+          <td> {{ d[3] }} </td>
+          <td> {{ d[4] }} </td>
+          <td> {{ d[7] }} </td>
+          <td class="td-center">
+            <div class="flex-center">
+              <form method="post" action="accepter_club">
+                <input type="hidden" name="id_demande" value="{{ d[0] }}">
+                <input type="hidden" name="id_Combattant" value="{{ d[1] }}">
+                <input type="hidden" name="id_maitre_arme" value="{{ profil[3] }}">
+                <input type="hidden" name="type_licence" value="{{ d[7] }}">
+                <button type="submit">Accepter</button>
+              </form>
+
+              <form method="post" action="refuser_club">
+                <input type="hidden" name="id_demande" value="{{ d[0] }}">
+                <button type="submit">Refuser</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+
+  {% if demandes_tournoi|length > 0 %}
+  <div class="card1">
+    <table class="t2">
+      <thead>
+        <p style="text-align: center;">
+            <b>Demandes de participation aux tournois : </b>
+        </p>
+        <tr>
+          <th> id de la demande </th>
+          <th> Id du tournoi </th>
+          <th> Id du juge </th>
+          <th> Id de l'Arbitre </th>
+          <th> message </th>
+          <th> date de demande </th>
+          <th> Réponse </th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for d in demandes_tournoi %}
+        <tr>
+          <td> {{d[0]}} </td>
+          <td><a href="tournoi">{{ d[1] }}</a></td>
+          {% if d[2] is not none %}
+            <td><a href="{{ url_for('leaderboard') }}">{{ d[2] }}</a></td>
+            <td></td>
+          {% else %}
+            <td></td>
+            <td><a href="{{ url_for('leaderboard') }}">{{ d[3] }}</a></td>
+          {% endif %}
+          <td> {{ d[4] }} </td>
+          <td> {{ d[5] }} </td>
+          <td class="td-center">
+            <div class="flex-center">
+              <form method="post" action="accepter_tournoi">
+                <input type="hidden" name="id_demande" value="{{ d[0] }}">
+                <input type="hidden" name="id_Combattant" value="{{ d[1] }}">
+                <input type="hidden" name="id_maitre_arme" value="{{ profil[3] }}">
+                <button type="submit">Accepter</button>
+              </form>
+
+              <form method="post" action="refuser_tournoi">
+                <input type="hidden" name="id_demande" value="{{ d[0] }}">
+                <button type="submit">Refuser</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+
+  {% if tournoicree|length > 0 %}
+  <div class="card1">
+    <table class="t2">
+      <thead>
+        <p style="text-align: center;">
+          <b>Tournois crées par votre club : </b>
+        </p>
+        <tr>
+          <th> Id du tournoi </th>
+          <th> Nombre de partcipants </th>
+          <th> Nombre d'inscrits </th>
+          <th> Accès </th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in tournoicree %}
+        <tr>
+          <td> {{t[0]}} </td>
+          <td> {{t[1]}} </td>
+          <td> {{t[2]}} </td>
+          <td>{% if t[1] == t[2] %}
+            <form method="post" action="modif_tournoi">
+              <input type="hidden" name="tournoi" value="{{ t[0] }}">
+              <input type="submit" value="Modifier">
+            </form>
+            {% else %}
+            Il n'y a pas assez de participants
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+
+  <div class="card1">
+    <h2>Créer un tournoi</h2>
+    <form method="get" action="/creation_tournoi">
+      <input type="hidden" name="identifiant" value="{{ profil[3] }}">
+      <button type="submit" class="bouton">Créer un tournoi</button>
+    </form>
+  </div>
+{% endif %}
+
+{% if not maitre[0] and not maitre[1] %}
+  {% if tournois|length > 0 %}
+  <div class="card1">
+    <p style="text-align: center;">
+      <b>Postuler pour {{profil[2]}}r un tournoi : </b>
+    </p>
+    <table class="t2">
+      <thead>
+        <tr>
+          <th>Code du club</th>
+          <th>Nom du club</th>
+          <th>Id du tournoi</th>
+          <th>Postuler</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in tournois %}
+        <tr>
+          <td>{{ t[0] }}</td>
+          <td>{{ t[1] }}</td>
+          <td><a href="tournoi">{{ t[2] }}</a></td>
+          <td>
+            <form method="post" action="postuler_tournoi">
+              <input type="hidden" name="code_club" value="{{ t[0] }}">
+              <input type="hidden" name="nom" value="{{ t[1] }}">
+              <input type="hidden" name="idTournoi" value="{{ t[2] }}">
+              <button type="submit">Postuler</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+{% endif %}
+
+</body>
+
+</html>

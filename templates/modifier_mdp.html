@@ -1,0 +1,100 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <title>Arts Martiaux Historiques Européens</title>
+  <link rel="shortcut icon" href="{{ url_for('static', filename='favicon.ico') }}">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom right, #e6e9f0, #eef1f5);
+    }
+
+    header,
+    nav {
+      padding: 1em 0;
+    }
+
+    nav {
+      text-align: center;
+      background-color: LightGray;
+    }
+
+    nav a {
+      margin: 0 0.5em;
+      text-decoration: none;
+      color: #333;
+    }
+
+    p {
+      margin-left: 20px;
+      display: inline;
+    }
+
+    .erreur-message {
+      margin-left: 20px;
+      color: red;
+    }
+  </style>
+</head>
+
+<body style="margin: 0px;">
+  {% if profil[0] %}
+  <header style="display: flex; flex-direction: row;">
+    <div style="width: 85%;">
+      <h1 style="text-align:center; position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content;"> Arts
+        Martiaux Historiques Européens </h1>
+      <h2 style="text-align:center; position: absolute; left: 0; right: 0; margin: 50px auto auto; width: fit-content;">
+        Institut </h2>
+    </div>
+    <div style="width: 15%; padding-right: 1em;">
+      <h2 style="text-align:right;margin-top: .5em;margin-bottom: .2em;"> {{ profil[1] }} </h1>
+        <h3 style="text-align:right;margin-top: .2em;margin-bottom: .2em;"> {{ profil[2] }}
+      </h2>
+      <h4 style="text-align:right;margin-top: .1em;margin-bottom: .1em;"><a
+          href="{{ url_for('deconnexion') }}">Déconnexion</a></h4>
+    </div>
+  </header>
+  {% else %}
+  <header>
+    <h1 style="text-align:center; margin-top: 0px;"> Arts Martiaux Historiques Européens </h1>
+    <h2 style="text-align:center"> Institut </h2>
+  </header>
+  {% endif %}
+
+
+  <nav style="text-align:center; background-color:LightGray">
+    <a href="{{ url_for('accueil') }}">Accueil</a> -
+    <a href="{{ url_for('clubs') }}">Clubs</a> -
+    <a href="{{ url_for('adherents') }}">Adhérents</a> -
+    <a href="{{ url_for('tournoi') }}">Tournoi</a> -
+    <a href="{{ url_for('leaderboard') }}">Leaderboard</a> -
+    <a href="{{ url_for('discipline') }}">Discipline</a>
+    {% if not profil[0] %} -
+    <a href="{{ url_for('connexion') }}">Connexion</a>
+    {% else %} -
+    <a href="{{ url_for('profil') }}">Profil</a>
+    {% endif %}
+  </nav>
+
+  <form method="post" action="modification_mdp"><br><br>
+    <p>Ancien mot de passe : <input type="password" name="oldpwd"></p><br><br>
+    <p>Nouveau mot de passe : <input type="password" name="newpwd"></p><br><br>
+    <p>Confirmer le nouveau mot de passe : <input type="password" name="newpwd2"></p><br><br>
+    <input type="hidden" name="role" value="{{ profil[2] }}">
+    <input type="hidden" name="identifiant" value="{{ profil[3] }}">
+    <p><input type="submit" value="Envoyer">
+  </form>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for categorie, message in messages %}
+                <br><div class="erreur-{{ categorie }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+</body>
+
+</html>
